@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caleb O’Connell Portfolio</title>
+<meta name="description" content="Caleb O’Connell, gameplay programmer working in C++ and Unreal Engine 5. Projects, skills, résumé and contact.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1618'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23e6dfce'/%3E%3Ccircle cx='19' cy='14' r='9' fill='%230b1618'/%3E%3Cellipse cx='19' cy='14' rx='1.4' ry='5' fill='%23e0574c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Grenze+Gotisch:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a game programmer's calling card, atmospheric but readable for recruiters
+   IDEA: an action RPG; each project is an item tooltip you hover in your inventory
+   PICTURE: an eclipsed moon with an eye-slit over a black sea, a ruined tower, a lone cloaked hero
+   COLOUR and TYPE: abyss teal black, bone ink, crimson accent, sea glass for stats; Grenze Gotisch + Alegreya Sans
+   LAYOUT: full-bleed poster hero with the name set over the cliff, then tooltip grid, toolkit, background, contact */
+:root{color-scheme:dark;--bg:#0b1618;--bg2:#0f1f20;--ink:#e6dfce;--mute:#97aaa6;--line:#34494a;--red:#e0574c;--deep:#b3382e;--sea:#86cbc2;--flav:#cf968c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font:700 clamp(36px,5vw,50px)/1.05 "Grenze Gotisch",Georgia,serif;margin:0 0 10px;text-wrap:balance}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 32px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:min(88vh,780px);display:grid;align-items:end;isolation:isolate;overflow:hidden;background:#061012}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block}
+.scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--bg) 0%,rgba(11,22,24,.88) 26%,rgba(11,22,24,0) 62%)}
+.nav{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;padding:16px max(5vw,16px)}
+.nav b{font:700 22px/1 "Grenze Gotisch",Georgia,serif;letter-spacing:.01em}
+.nav ul{display:flex;flex-wrap:wrap;gap:2px 6px;list-style:none;margin:0;padding:0}
+.nav a{display:inline-block;padding:10px 10px;text-decoration:none;color:var(--ink);opacity:.85}
+.nav a:hover{opacity:1;color:var(--sea)}
+.copy{width:100%;padding:0 max(5vw,16px) clamp(36px,6vw,72px)}
+.copy .wrap{max-width:1240px}
+.where{color:var(--sea);font-size:15px;margin:0 0 6px}
+h1{font:700 clamp(54px,9.5vw,118px)/.95 "Grenze Gotisch",Georgia,serif;margin:0;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.role{font-size:clamp(19px,2.2vw,23px);font-weight:500;margin:10px 0 8px}
+.role i{font-style:normal;color:var(--red);padding:0 6px}
+.intro{max-width:56ch;margin:0 0 24px;color:#cfd3c8}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;font-weight:700;text-decoration:none;border:1px solid var(--ink);color:var(--ink);transition:background .2s,color .2s}
+.btn.main{background:var(--deep);border-color:var(--deep);color:#fff6ec}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#ash circle{fill:#ddd5c2;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,-340px);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translate(var(--dx),360px);opacity:0}}
+@media(max-width:600px){
+ .hero{min-height:0;display:block}
+ .scene{position:relative;height:330px}
+ .scrim{bottom:auto;height:330px;background:linear-gradient(to top,var(--bg) 0%,rgba(11,22,24,0) 45%)}
+ .copy{margin-top:-30px;position:relative}
+}
+</style>
+<header class="hero" id="top">
+ <svg class="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040b0d"/><stop offset=".6" stop-color="#0d2325"/><stop offset="1" stop-color="#173634"/></linearGradient>
+   <radialGradient id="moon" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#f6f0df"/><stop offset=".6" stop-color="#d9cfb7"/><stop offset="1" stop-color="#9f957e"/></radialGradient>
+   <radialGradient id="halo"><stop offset="0" stop-color="#e6dfce" stop-opacity=".22"/><stop offset=".55" stop-color="#e6dfce" stop-opacity=".06"/><stop offset="1" stop-color="#e6dfce" stop-opacity="0"/></radialGradient>
+   <radialGradient id="slit"><stop offset="0" stop-color="#ff6a5c" stop-opacity=".75"/><stop offset="1" stop-color="#e0574c" stop-opacity="0"/></radialGradient>
+   <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12302f"/><stop offset="1" stop-color="#050d0f"/></linearGradient>
+   <radialGradient id="glow"><stop offset="0" stop-color="#ff8a74" stop-opacity=".8"/><stop offset="1" stop-color="#e0574c" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#sky)"/>
+  <g fill="#e6dfce">
+   <circle cx="90" cy="80" r="1.2" opacity=".6"/><circle cx="210" cy="150" r="1" opacity=".4"/><circle cx="330" cy="60" r="1.4" opacity=".7"/><circle cx="460" cy="130" r="1" opacity=".5"/><circle cx="540" cy="40" r="1.2" opacity=".5"/><circle cx="620" cy="180" r="1" opacity=".35"/><circle cx="1110" cy="70" r="1.3" opacity=".6"/><circle cx="1150" cy="300" r="1" opacity=".4"/><circle cx="40" cy="260" r="1" opacity=".35"/><circle cx="280" cy="300" r="1.1" opacity=".3"/><circle cx="1040" cy="420" r="1" opacity=".3"/><circle cx="680" cy="90" r="1.1" opacity=".55"/>
+  </g>
+  <g fill="none" stroke="#e6dfce">
+   <circle cx="860" cy="250" r="214" opacity=".12"/>
+   <circle cx="860" cy="250" r="276" opacity=".08" stroke-dasharray="3 9"/>
+   <circle cx="860" cy="250" r="352" opacity=".05"/>
+  </g>
+  <circle cx="860" cy="250" r="300" fill="url(#halo)"/>
+  <circle cx="860" cy="250" r="150" fill="url(#moon)"/>
+  <circle cx="906" cy="230" r="138" fill="#0a1a1c"/>
+  <circle cx="906" cy="230" r="138" fill="none" stroke="#e0574c" stroke-width="2" opacity=".55"/>
+  <ellipse cx="906" cy="230" rx="26" ry="90" fill="url(#slit)"/>
+  <ellipse cx="906" cy="230" rx="4" ry="56" fill="#ff7466" opacity=".7"/>
+  <rect y="470" width="1200" height="230" fill="url(#sea)"/>
+  <g fill="#e6dfce">
+   <rect x="790" y="478" width="140" height="3" opacity=".28"/><rect x="805" y="490" width="110" height="2" opacity=".22"/><rect x="770" y="503" width="150" height="2" opacity=".16"/><rect x="820" y="517" width="90" height="2" opacity=".14"/><rect x="795" y="532" width="120" height="2" opacity=".1"/><rect x="835" y="548" width="60" height="2" opacity=".08"/><rect x="812" y="566" width="80" height="2" opacity=".06"/>
+  </g>
+  <path d="M590 470h22l4-24 4 24h62l4-34 4-14 4 14 4 34h30l4-16 4 16h46l3-10 3 10h20" fill="#0c2022"/>
+  <path d="M0 700V452l40-6 30-16h48l32 10 60-6 50-12 60 4 52 8 38 4 22 12 38 32 30 40 20 40 20 140Z" fill="#040a0b"/>
+  <path d="M150 438V300h8v-10h12v10l8-4 6-26 8 30h13v132Z" fill="#06100f"/>
+  <rect x="172" y="336" width="6" height="12" fill="#e0574c" opacity=".85"/>
+  <rect x="160" y="380" width="5" height="10" fill="#1b3536"/><rect x="186" y="370" width="5" height="10" fill="#1b3536"/>
+  <path d="M244 424v-60l7-6 7 8v58Z" fill="#06100f"/>
+  <circle cx="405" cy="397" r="22" fill="url(#glow)"/>
+  <path d="M387 435l8-31 8 31Z" fill="#9c2e26"/>
+  <circle cx="395" cy="401" r="5" fill="#040a0b"/>
+  <path d="M405 398v37" stroke="#304343" stroke-width="2"/>
+  <circle cx="405" cy="396" r="2.6" fill="#ffc2b3"/>
+  <path d="M1200 700V520l-24-8-16-42-14 50-26 20-20-42-12 50-38 32-30 20-30 20-30 80Z" fill="#040a0b"/>
+  <g id="ash"></g>
+ </svg>
+ <div class="scrim"></div>
+ <nav class="nav" aria-label="Main">
+  <b>C. O’Connell</b>
+  <ul><li><a href="#projects">Projects</a></li><li><a href="#toolkit">Toolkit</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+ </nav>
+ <div class="copy"><div class="wrap">
+  <p class="where">Virginia, USA · Open to remote roles</p>
+  <h1>Caleb O’Connell</h1>
+  <p class="role">Gameplay programmer<i>·</i>C++<i>·</i>Unreal Engine 5</p>
+  <p class="intro">Game Development student at Full Sail University. I build player mechanics, combat systems and the C++ underneath them, in Unreal Engine 5 and custom engines.</p>
+  <div class="btns"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="btn" href="#contact">Get in touch</a></div>
+ </div></div>
+</header>
+
+<style>
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px}
+.tip{display:flex;flex-direction:column;text-align:center;background:linear-gradient(#0f1f20,#0a1517);border:1px solid var(--line);outline:1px solid #172728;outline-offset:4px;margin:5px;padding-bottom:20px;transition:border-color .2s}
+.tip:hover{border-color:#5b7470}
+.tip-h{padding:14px 18px 12px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(224,87,76,0),var(--tint,rgba(224,87,76,.13)),rgba(224,87,76,0))}
+.kind{font-size:14px;color:var(--mute);margin:0}
+.tip h3{font:700 30px/1.05 "Grenze Gotisch",Georgia,serif;margin:4px 0 0;color:var(--c,var(--ink));text-wrap:balance}
+.props{margin:14px 18px 0;font-size:16px}
+.props p{margin:2px 0}
+.props span{color:var(--mute)}
+.sep{height:1px;margin:14px 34px;background:linear-gradient(90deg,transparent,#5f7571,transparent)}
+.mods{list-style:none;margin:0;padding:0 20px;color:var(--sea);font-size:16px}
+.mods li{margin:3px 0}
+.flav{margin:0 24px;color:var(--flav);font-style:italic;font-size:16px}
+.tip.blank{background:transparent;border-style:dashed;outline-color:transparent;justify-content:center;padding:28px 22px}
+.tip.blank h3{color:var(--mute)}
+.tip.blank p{color:var(--mute);margin:8px 0 0}
+</style>
+<section class="band" id="projects"><div class="wrap">
+ <h2>Projects</h2>
+ <p class="lede">Each project is laid out like an item tooltip: the stats up top, what I built in the middle, and the story at the bottom.</p>
+ <div class="tips" id="tips"></div>
+</div></section>
+
+<style>
+#toolkit{background:var(--bg2);border-block:1px solid #1a2c2d}
+.kit{display:grid;gap:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:8px 24px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row h3{margin:0;font-size:17px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);padding:3px 11px;font-size:16px;background:#0b1819}
+.ai{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 32px;padding:24px;border:1px solid var(--line);outline:1px solid #172728;outline-offset:4px}
+.ai h3{font:700 30px/1.05 "Grenze Gotisch",Georgia,serif;margin:0;color:var(--sea)}
+.ai p{margin:0;max-width:66ch}
+@media(max-width:700px){.row,.ai{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="toolkit"><div class="wrap">
+ <h2>Toolkit</h2>
+ <p class="lede">The languages, engines and tools I use, grouped by where they show up in my work.</p>
+ <div class="kit" id="kit"></div>
+ <div class="ai">
+  <h3>How I work with AI</h3>
+  <p>AI is part of my everyday workflow. I use Claude to research unfamiliar APIs, generate full implementations, debug and review code. I make the architecture decisions, build after every small increment and verify each step before moving on, so I always understand and own what ships.</p>
+ </div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px 56px}
+.about p{margin:0 0 16px;max-width:64ch}
+.facts h3{font:700 26px/1.1 "Grenze Gotisch",Georgia,serif;margin:0 0 8px;color:var(--red)}
+.facts ul{list-style:none;margin:0 0 26px;padding:0}
+.facts li{padding:7px 0;border-bottom:1px solid var(--line)}
+.facts li small{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about"><div class="wrap">
+ <h2>About</h2>
+ <div class="about">
+  <div>
+   <p>I'm finishing a B.S. in Game Development at Full Sail University, with coursework in game engine development, Unreal Engine 5 C++, game AI, computer networks and software design. I gravitate toward the systems players feel the most: movement, combat and the code that holds characters together.</p>
+   <p>I came to game development after years of hands-on work. I spent five years in the U.S. Army as a Motor Transport Operator, training and mentoring incoming soldiers, and before and after that I worked as a utility locator, a self-directed property inspector and a USPS rural carrier. That work taught me to own a job from start to finish and to deliver when people are counting on me.</p>
+   <p>Alongside school I take freelance and contract game development work. Outside of code I build and upgrade custom PCs, experiment with 3D printing, and gravitate toward dark fantasy and cosmic horror, which is probably obvious from this page.</p>
+  </div>
+  <div class="facts">
+   <h3>Education</h3>
+   <ul>
+    <li>Full Sail University<small>B.S. Game Development, in progress</small></li>
+    <li>Richard Bland College of William &amp; Mary</li>
+    <li>John Tyler Community College</li>
+   </ul>
+   <h3>Before games</h3>
+   <ul>
+    <li>U.S. Army<small>Motor Transport Operator (Specialist), 2017 to 2022</small></li>
+    <li>United States Postal Service<small>Rural Carrier Associate, 2024</small></li>
+    <li>Mueller Reports<small>Property inspector, field contractor, 2023 to 2024</small></li>
+    <li>J. Crew and Walmart<small>Shift coordinator and online grocery pickup, 2022 to 2023</small></li>
+    <li>UtiliQuest / S&amp;N Communications<small>Utility locator, 2016 to 2017</small></li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<style>
+#contact{background:var(--bg2);border-top:1px solid #1a2c2d}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin:0;padding:0;list-style:none}
+.links li{border:1px solid var(--line);padding:14px 16px}
+.links b{display:block;font-size:15px;color:var(--mute);font-weight:500}
+.lk{display:block;margin-top:4px;font-size:18px;font-weight:500;color:var(--ink);text-decoration-color:var(--red);text-underline-offset:4px;overflow-wrap:anywhere}
+.lk:hover{color:var(--sea)}
+.lk.plain{color:var(--mute);font-size:17px}
+.links li:hover{border-color:#5b7470}
+footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid #1a2c2d}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+footer a{color:var(--mute)}
+</style>
+<section class="band" id="contact"><div class="wrap">
+ <h2>Contact</h2>
+ <p class="lede">I'm looking for gameplay and C++ programming roles, including remote positions. The fastest way to reach me is email.</p>
+ <ul class="links">
+  <li><b>Email</b><a class="lk" href="mailto:coconnell017@gmail.com">coconnell017@gmail.com</a></li>
+  <li><b>GitHub</b><a class="lk" href="https://github.com/CalebOConnell">github.com/CalebOConnell</a></li>
+  <li><b>LinkedIn</b><a class="lk" href="https://www.linkedin.com/in/caleb-oconnell/">linkedin.com/in/caleb-oconnell</a></li>
+  <li><b>itch.io</b><a class="lk" href="https://calebmichael25.itch.io">calebmichael25.itch.io</a></li>
+  <li><b>Résumé</b><a class="lk" href="resume.pdf" target="_blank" rel="noopener">Download résumé (PDF)</a></li>
+ </ul>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Caleb O’Connell</span><span><a href="https://github.com/CalebOConnell">GitHub</a> · <a href="https://www.linkedin.com/in/caleb-oconnell/">LinkedIn</a> · <a href="https://calebmichael25.itch.io">itch.io</a> · <a href="#top">Back to top</a></span></div></footer>
+
+<script>
+{
+ const projects=[
+  {kind:"Team project · In development",name:"Project Ashenfall",c:"var(--red)",
+   props:[["Engine","Unreal Engine 5.6"],["Genre","Gauntlet-style action RPG"],["Role","Player and combat mechanics"],["Team","4 developers"],["Version control","Perforce"]],
+   mods:["Own player and combat mechanics for the team","Every character class inherits from one C++ BaseCharacter parent","Gameplay logic lives in C++, with Blueprints kept to a minimum","Designing a scroll-wheel camera that zooms from classic top-down to third person"],
+   flav:"A dungeon-crawling ARPG in the spirit of Gauntlet, with combat inspired by Path of Exile 2."},
+  {kind:"Course project · Custom engine",name:"Project Arcade",c:"var(--ink)",tint:"rgba(230,223,206,.08)",
+   props:[["Engine","Custom C++ engine"],["Genre","2.5D falling-block puzzle"],["Context","Full Sail coursework"]],
+   mods:["Tetris-style play with pentominoes: five-square pieces instead of four","Built on a custom C++ engine instead of a commercial one","Developed in small increments, building and verifying after each step"],
+   flav:"Classic falling-block play, one square bigger."},
+  {kind:"Course work · Unreal Engine 5",name:"Blueprint to C++ Systems",c:"var(--sea)",tint:"rgba(134,203,194,.1)",
+   props:[["Engine","Unreal Engine 5"],["Language","C++"],["Context","Engine development and game architecture courses"]],
+   mods:["Health and damage components","HUD widgets and event dispatchers","Animation Blueprints driven from C++","AI agents with tick-based firing","Rifle weapon system","Converted a full Blueprint project to C++"],
+   flav:"Each system built twice, once in Blueprint and once in C++, and tested side by side on separate maps."},
+  {kind:"Course project · Networking",name:"Multi-Client Chat Server",c:"var(--ink)",tint:"rgba(230,223,206,.08)",
+   props:[["Language","C++"],["Library","Winsock2"],["Protocols","TCP and UDP"]],
+   mods:["Account registration","Broadcast and direct messages","UDP server discovery on the local network","Message framing for reliable TCP streams"],
+   flav:"Built in phases, from the first connection to a working multi-user server."},
+  {kind:"Course labs · Game AI",name:"Game AI Labs",c:"var(--sea)",tint:"rgba(134,203,194,.1)",
+   props:[["Languages","C++ and Java"],["Context","Fundamentals of AI course"]],
+   mods:["A* pathfinding search in C++","Behavior trees in C++","Custom queue implementation","Ms. Pac-Man playing agent in Java"],
+   flav:"Teaching agents to find a path, pick a plan and stay one step ahead of the ghosts."}
+ ];
+ const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+ const tips=document.getElementById("tips");
+ tips.innerHTML=projects.map(p=>`<article class="tip" style="--c:${p.c}${p.tint?`;--tint:${p.tint}`:""}">
+  <div class="tip-h"><p class="kind">${esc(p.kind)}</p><h3>${esc(p.name)}</h3></div>
+  <div class="props">${p.props.map(([k,v])=>`<p><span>${esc(k)}:</span> ${esc(v)}</p>`).join("")}</div>
+  <div class="sep"></div>
+  <ul class="mods">${p.mods.map(m=>`<li>${esc(m)}</li>`).join("")}</ul>
+  <div class="sep"></div>
+  <p class="flav">${esc(p.flav)}</p>
+ </article>`).join("")+`<article class="tip blank"><p class="kind">Freelance and contract work</p><h3>Your next project</h3><p>Add one or two paid or shipped projects here: the client or game, what you built, and how it turned out.</p></article>`;
+
+ const kit=[
+  ["Languages",["C++","Java"]],
+  ["Engines",["Unreal Engine 5 (C++ and Blueprints)","Custom C++ engines"]],
+  ["Gameplay",["Player mechanics","Combat systems","Character class hierarchies","HUD and UI widgets","Animation Blueprints"]],
+  ["Game AI",["A* pathfinding","Behavior trees","Agent decision-making"]],
+  ["Networking",["TCP and UDP","Winsock2","Wireshark"]],
+  ["Tools",["Visual Studio","Perforce","Git"]],
+  ["AI-assisted development",["Claude"]]
+ ];
+ document.getElementById("kit").innerHTML=kit.map(([h,items])=>`<div class="row"><h3>${esc(h)}</h3><div class="chips">${items.map(i=>`<span>${esc(i)}</span>`).join("")}</div></div>`).join("");
+
+ const ash=document.getElementById("ash");
+ let h="";
+ for(let i=0;i<46;i++){
+  const x=(Math.random()*1200).toFixed(0),y=(Math.random()*700).toFixed(0),r=(Math.random()*1.6+.6).toFixed(2),d=(11+Math.random()*14).toFixed(1),del=(-Math.random()*25).toFixed(1),dx=(Math.random()*140-70).toFixed(0),o=(.25+Math.random()*.5).toFixed(2);
+  h+=`<circle cx="${x}" cy="${y}" r="${r}" style="animation-duration:${d}s;animation-delay:${del}s;--dx:${dx}px;fill-opacity:${o}"/>`;
+ }
+ ash.innerHTML=h;
+}
+</script>
+</body>
+</html>
