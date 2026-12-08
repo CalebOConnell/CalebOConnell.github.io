@@ -131,9 +131,6 @@ h1{font:700 clamp(54px,9.5vw,118px)/.95 "Grenze Gotisch",Georgia,serif;margin:0;
 .mods{list-style:none;margin:0;padding:0 20px;color:var(--sea);font-size:16px}
 .mods li{margin:3px 0}
 .flav{margin:0 24px;color:var(--flav);font-style:italic;font-size:16px}
-.tip.blank{background:transparent;border-style:dashed;outline-color:transparent;justify-content:center;padding:28px 22px}
-.tip.blank h3{color:var(--mute)}
-.tip.blank p{color:var(--mute);margin:8px 0 0}
 </style>
 <section class="band" id="projects"><div class="wrap">
  <h2>Projects</h2>
@@ -258,7 +255,7 @@ footer a{color:var(--mute)}
   <ul class="mods">${p.mods.map(m=>`<li>${esc(m)}</li>`).join("")}</ul>
   <div class="sep"></div>
   <p class="flav">${esc(p.flav)}</p>
- </article>`).join("")+`<article class="tip blank"><p class="kind">Freelance and contract work</p><h3>Your next project</h3><p>Add one or two paid or shipped projects here: the client or game, what you built, and how it turned out.</p></article>`;
+ </article>`).join("");
 
  const kit=[
   ["Languages",["C++","Java"]],
